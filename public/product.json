@@ -1,0 +1,10 @@
+[
+  {"id": "p1", "title": "Classic Watch", "price": 79.99, "category": "accessories", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.5, "badge":"New"},
+  {"id": "p2", "title": "Casual Sneakers", "price": 59.99, "category": "shoes", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.2},
+  {"id": "p3", "title": "Leather Wallet", "price": 29.99, "category": "accessories", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.1},
+  {"id": "p4", "title": "Smart Headphones", "price": 129.99, "category": "electronics", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.7, "badge":"Hot"},
+  {"id": "p5", "title": "Denim Jacket", "price": 89.99, "category": "clothing", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.3},
+  {"id": "p6", "title": "Sunglasses", "price": 24.99, "category": "accessories", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.0},
+  {"id": "p7", "title": "Fitness Tracker", "price": 49.99, "category": "electronics", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.4},
+  {"id": "p8", "title": "Classic Tee", "price": 19.99, "category": "clothing", "image": "/mnt/data/ddf97f69-b554-4070-b826-9cb950c96747.png", "rating": 4.2}
+]

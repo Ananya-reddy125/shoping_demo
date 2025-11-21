@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopEase — Demo (single-file)</title>
+
+  <!-- INLINE CSS so page works without a server -->
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f6f8fb;color:#0f1724;padding:18px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .logo{font-weight:700;font-size:20px}
+    .nav{display:flex;gap:10px;align-items:center}
+    .search{padding:8px;border-radius:8px;border:1px solid #e6eef8}
+    .hero{display:flex;gap:18px;background:#fff;padding:16px;border-radius:12px;align-items:center}
+    .hero img{width:320px;border-radius:10px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    .card{background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.04);display:flex;flex-direction:column;gap:8px}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .actions{margin-top:auto;display:flex;gap:8px}
+    .btn{padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff}
+    .muted{color:#6b7280;font-size:14px}
+    footer{margin-top:24px;color:#6b7280}
+    @media(max-width:900px){ .grid{grid-template-columns:repeat(3,1fr)} .hero img{width:220px} }
+    @media(max-width:600px){ .grid{grid-template-columns:repeat(2,1fr)} .hero{flex-direction:column} }
+    @media(max-width:420px){ .grid{grid-template-columns:1fr} .search{width:140px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">ShopEase</div>
+      <nav class="nav">
+        <a href="#/">Home</a>
+        <a href="#/shop">Shop</a>
+        <a href="#/cart">Cart <span id="cartCount">0</span></a>
+      </nav>
+      <input id="search" class="search" placeholder="Search products...">
+    </header>
+
+    <main id="app">
+      <section class="hero">
+        <div>
+          <h2>Welcome to ShopEase — Demo Store</h2>
+          <p class="muted">This single-file demo inlines CSS and product data so it runs with double-click (no server).</p>
+          <p><a href="#/shop" class="btn btn-primary">Go to Shop</a></p>
+        </div>
+        <!-- Using your uploaded screenshot as hero image -->
+        <img src="C:\\Users\\chand\\Desktop\\task 3 (web)\\task 5\\clean_split_0_0.png" alt="hero">
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Products</h3>
+        <div id="productsGrid" class="grid"></div>
+      </section>
+    </main>
+
+    <footer>© 2025 ShopEase Demo • Use a local server (npx serve or python -m http.server) for full functionality.</footer>
+  </div>
+
+  <script>
+    // Inline product data (no fetch)
+    const products = [
+      {"id":"p1","title":"Classic Watch","price":79.99,"category":"accessories","image":"C:\\Users\\chand\\Desktop\\task 3 (web)\\task 5\\clean_split_2_0.png","rating":4.5,"badge":"New"},
+      {"id":"p2","title":"Casual Sneakers","price":59.99,"category":"shoes","image":"C:\\Users\\chand\\Desktop\\task 3 (web)\\task 5\\clean_split_2_1.png","rating":4.2},
+      {"id":"p3","title":"Leather Wallet","price":29.99,"category":"accessories","image":"C:\\Users\\chand\\Desktop\\task 3 (web)\\task 5\\clean_split_3_0.png","rating":4.1},
+      {"id":"p4","title":"Smart Headphones","price":129.99,"category":"electronics","image":"C:\\Users\\chand\\Desktop\\task 3 (web)\\task 5\\clean_split_3_1.png","rating":4.7,"badge":"Hot"}
+    ];
+
+    const grid = document.getElementById('productsGrid');
+    const cart = [];
+    function fmt(n){ return '$' + n.toFixed(2); }
+    function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
+
+    function productCard(p){
+      const div = document.createElement('div'); div.className='card';
+      div.innerHTML = `
+        <img src="${p.image}" alt="${escapeHtml(p.title)}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>${escapeHtml(p.title)}</strong>
+          ${p.badge? `<span style="background:rgba(124,58,237,0.08);padding:6px;border-radius:8px;color:#7c3aed">${escapeHtml(p.badge)}</span>`:''}
+        </div>
+        <div class="muted">${escapeHtml(p.category)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">${fmt(p.price)}</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+          <button class="btn btn-secondary" data-detail="${p.id}">Details</button>
+        </div>
+      `;
+      div.querySelector('[data-add]').addEventListener('click', ()=> {
+        cart.push(p); updateCart();
+        alert('Added: ' + p.title);
+      });
+      div.querySelector('[data-detail]').addEventListener('click', ()=> {
+        alert('Product details (demo): ' + p.title + '\\nPrice: ' + fmt(p.price));
+      });
+      return div;
+    }
+
+    function renderProducts(list){
+      grid.innerHTML=''; list.forEach(p => grid.appendChild(productCard(p)));
+    }
+    function updateCart(){ document.getElementById('cartCount').textContent = cart.length; }
+
+    // search
+    document.getElementById('search').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase();
+      renderProducts(products.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+    });
+
+    // initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
+
